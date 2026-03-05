@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>MotoRoute Planner</title>
+
+  <!-- Manifest (use ./ pra funcionar em subpasta também) -->
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#111111" />
+
+  <!-- ✅ Favicon (evita o 404 do favicon.ico) -->
+  <link rel="icon" href="./icon-192.png" type="image/png" />
+
+  <link rel="stylesheet" href="./style.css" />
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🏍️</div>
+      <div>
+        <h1>MotoRoute Planner</h1>
+        <p>Planejamento com elevação e inclinação</p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="btnLoc">Minha localização</button>
+      <button id="btnClear" class="ghost">Limpar</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>Resumo do trajeto</h2>
+
+      <div class="row">
+        <label>Amostragem</label>
+        <select id="selSample">
+          <option value="100">100 m</option>
+          <option value="200" selected>200 m (recomendado)</option>
+          <option value="300">300 m</option>
+          <option value="500">500 m</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label>Limiar subida forte</label>
+        <select id="selThreshold">
+          <option value="6">6%</option>
+          <option value="8" selected>8%</option>
+          <option value="10">10%</option>
+          <option value="12">12%</option>
+          <option value="15">15%</option>
+        </select>
+      </div>
+
+      <button id="btnRoute" class="primary" disabled>Calcular rota</button>
+
+      <div class="divider"></div>
+
+      <ul class="stats">
+        <li><span>Distância</span><b id="outDist">—</b></li>
+        <li><span>Tempo (estim.)</span><b id="outTime">—</b></li>
+        <li><span>Elevação (min/máx)</span><b id="outElevMinMax">—</b></li>
+        <li><span>Ganho de elevação</span><b id="outGain">—</b></li>
+        <li><span>Maior inclinação</span><b id="outMaxGrade">—</b></li>
+      </ul>
+
+      <h3>Alertas</h3>
+      <ul id="outAlerts" class="bullets">
+        <li>—</li>
+      </ul>
+
+      <h3>Top subidas</h3>
+      <ol id="outTopClimbs" class="bullets">
+        <li>—</li>
+      </ol>
+
+      <p class="hint">
+        Dica: para melhor precisão, mantenha a amostragem em 100–200m. APIs públicas podem limitar quantidade de pontos por requisição.
+      </p>
+    </section>
+
+    <section class="mapWrap">
+      <div id="map"></div>
+      <div id="toast" class="toast" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <!-- Leaflet -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- App -->
+  <script src="./app.js"></script>
+
+  <!-- Service Worker (use ./ pra funcionar em subpasta; com Live Server ok) -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(console.error);
+      });
+    }
+  </script>
+</body>
+</html>
